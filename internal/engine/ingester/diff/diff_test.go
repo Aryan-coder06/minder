@@ -279,6 +279,36 @@ func Test_getScalibrTypeDiff(t *testing.T) {
 				},
 			},
 		},
+	}, {
+		name: "cargo diff",
+		baseFiles: map[string]string{
+			"Cargo.lock": `version = 3
+
+[[package]]
+name = "serde"
+version = "1.0.100"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+`,
+		},
+		updatedFiles: map[string]string{
+			"Cargo.lock": `version = 3
+
+[[package]]
+name = "serde"
+version = "1.0.101"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+`,
+		},
+		expectedPackages: []*pbinternal.PrDependencies_ContextualDependency{{
+			Dep: &pbinternal.Dependency{
+				Ecosystem: pbinternal.DepEcosystem_DEP_ECOSYSTEM_CRATES_IO,
+				Name:      "serde",
+				Version:   "1.0.101",
+			},
+			File: &pbinternal.PrDependencies_ContextualDependency_FilePatch{Name: "Cargo.lock"},
+		}},
 	}}
 
 	for _, tt := range tests {

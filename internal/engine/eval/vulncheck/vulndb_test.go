@@ -326,6 +326,7 @@ func TestOsvdb_NewQuery(t *testing.T) {
 		depVersion          string
 		eco                 pbinternal.DepEcosystem
 		expectedPackageName string
+		expectedEcosystem   string
 	}{
 		{
 			name:                "Go",
@@ -333,6 +334,7 @@ func TestOsvdb_NewQuery(t *testing.T) {
 			depVersion:          "v1.13.1",
 			eco:                 pbinternal.DepEcosystem_DEP_ECOSYSTEM_GO,
 			expectedPackageName: "golang.org/x/text",
+			expectedEcosystem:   "Go",
 		},
 		{
 			name:                "NPM",
@@ -340,6 +342,7 @@ func TestOsvdb_NewQuery(t *testing.T) {
 			depVersion:          "5.5.4",
 			eco:                 pbinternal.DepEcosystem_DEP_ECOSYSTEM_NPM,
 			expectedPackageName: "typescript",
+			expectedEcosystem:   "npm",
 		},
 		{
 			name:                "PyPI",
@@ -347,6 +350,15 @@ func TestOsvdb_NewQuery(t *testing.T) {
 			depVersion:          "3.2.21",
 			eco:                 pbinternal.DepEcosystem_DEP_ECOSYSTEM_PYPI,
 			expectedPackageName: "django",
+			expectedEcosystem:   "PyPI",
+		},
+		{
+			name:                "Cargo",
+			depName:             "serde",
+			depVersion:          "1.0.101",
+			eco:                 pbinternal.DepEcosystem_DEP_ECOSYSTEM_CRATES_IO,
+			expectedPackageName: "serde",
+			expectedEcosystem:   "crates.io",
 		},
 	}
 
@@ -387,6 +399,7 @@ func TestOsvdb_NewQuery(t *testing.T) {
 			packageName, ok := pkg["name"].(string)
 			require.True(t, ok)
 			require.Equal(t, tt.expectedPackageName, packageName)
+			require.Equal(t, tt.expectedEcosystem, pkg["ecosystem"])
 		})
 	}
 }

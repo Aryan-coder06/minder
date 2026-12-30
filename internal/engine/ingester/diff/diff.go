@@ -399,6 +399,8 @@ func inventoryToEcosystem(inventory *extractor.Package) pbinternal.DepEcosystem 
 		return pbinternal.DepEcosystem_DEP_ECOSYSTEM_NPM
 	case purl.TypeGolang:
 		return pbinternal.DepEcosystem_DEP_ECOSYSTEM_GO
+	case purl.TypeCargo:
+		return pbinternal.DepEcosystem_DEP_ECOSYSTEM_CRATES_IO
 	default:
 		return pbinternal.DepEcosystem_DEP_ECOSYSTEM_UNSPECIFIED
 	}

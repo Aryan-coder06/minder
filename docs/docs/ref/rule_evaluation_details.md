@@ -68,9 +68,11 @@ following data for rule evaluatino:
    _Data Content_: Provides a set of diffs describing the changes proposed in
    the PR. This works with the `homoglyphs` and `vulncheck` evaluators. The diff
    can evaluate `full` (all files) and `dep` (dependency changes) for these
-   evaluators.
-
-   {/*, and `new-dep` (which uses a more sophisticated extraction method using the [osv-scalibr library](https://github.com/google/osv-scalibr)). */}
+   evaluators. The opt-in `new-dep` type uses
+   [osv-scalibr](https://github.com/google/osv-scalibr) to extract dependency
+   changes, including crates from `Cargo.lock`. The default `dep` type is
+   unchanged. Cargo vulnerability reviews also require evaluator support;
+   selecting `new-dep` alone does not enable them.
 
 {/*
 1. **Ingest** (`builtin`)
